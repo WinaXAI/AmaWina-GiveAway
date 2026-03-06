@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>AmaWina · Black & Gold Giveaway</title>
+  <style>
+    /* ----- RESET & PREMIUM BLACK/GOLD THEME ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0c0b09;
+      color: #f0e9dd;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;  /* perfect for mobile, still clean on tablets */
+      margin: 0 auto;
+    }
+
+    /* cards – rich dark surfaces with gold borders */
+    .card {
+      background: #1a1714;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #3f372e;
+      box-shadow: 0 20px 30px -12px #000000d9;
+    }
+
+    .gold {
+      color: #d4af37;
+    }
+    .border-gold-left {
+      border-left: 6px solid #d4af37;
+    }
+    .btn-gold {
+      background: #d4af37;
+      color: #0b0a09;
+      font-weight: 600;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(212, 175, 55, 0.3);
+      border: 1px solid #b38f2c;
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-gold:hover {
+      background: #e4c256;
+      transform: translateY(-2px);
+    }
+    .btn-outline-gold {
+      background: transparent;
+      border: 1.5px solid #d4af37;
+      color: #d4af37;
+      font-weight: 500;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      font-size: 0.95rem;
+      text-align: center;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-outline-gold:hover {
+      background: #d4af37;
+      color: #0b0a09;
+    }
+
+    /* flex helpers */
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .flex-row .btn-gold,
+    .flex-row .btn-outline-gold {
+      flex: 1 1 auto;
+    }
+
+    /* step list with gold circles */
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+      margin-top: 0.5rem;
+    }
+    .steps-list li {
+      counter-increment: step-counter;
+      margin-bottom: 1.4rem;
+      padding-left: 2.8rem;
+      position: relative;
+      font-size: 1.05rem;
+      color: #ece2d5;
+    }
+    .steps-list li::before {
+      content: counter(step-counter);
+      background: #d4af37;
+      color: #0b0a09;
+      font-weight: 800;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .small-note {
+      font-size: 0.9rem;
+      color: #b9ae9e;
+    }
+
+    /* prize cards */
+    .prize-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .prize-card {
+      background: #26221c;
+      border-radius: 1.8rem;
+      padding: 1.3rem;
+      flex: 1 1 150px;
+      border: 1px solid #52483b;
+    }
+    .prize-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d4af37;
+    }
+
+    /* countdown */
+    .countdown-grid {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: space-between;
+      margin: 1.2rem 0;
+    }
+    .countdown-item {
+      background: #1f1c17;
+      border-radius: 1.2rem;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      flex: 1;
+      border: 1px solid #d4af37;
+    }
+    .countdown-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #d4af37;
+      line-height: 1.2;
+    }
+
+    /* leaderboard */
+    .leaderboard-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #3e362e;
+    }
+    .leaderboard-rank {
+      background: #d4af37;
+      color: #0b0a09;
+      width: 2.4rem;
+      height: 2.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 800;
+    }
+    .leaderboard-number {
+      font-family: monospace;
+      font-weight: 600;
+      color: #f2e1b9;
+    }
+    .leaderboard-invites {
+      margin-left: auto;
+      background: #2f2922;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* forms */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #dbcfbf;
+    }
+    input {
+      width: 100%;
+      padding: 1.1rem 1.5rem;
+      background: #1f1c17;
+      border: 1px solid #544b3f;
+      border-radius: 60px;
+      color: white;
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: 2px solid #d4af37;
+      border-color: transparent;
+    }
+
+    /* referral box */
+    .ref-box {
+      background: #1f1c17;
+      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      border: 1px solid #d4af37;
+      word-break: break-all;
+      font-weight: 500;
+      margin: 1rem 0;
+    }
+
+    /* alerts */
+    .alert-error {
+      background: #4f2b2b;
+      color: #ffcfcf;
+      padding: 1rem;
+      border-radius: 60px;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .alert-success {
+      background: #1d4a2a;
+      color: #d0ffc0;
+      padding: 1rem;
+      border-radius: 60px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    hr {
+      border: 0.5px solid #3f382e;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- SECTION 1: HOW IT WORKS (top) -->
+  <div class="card border-gold-left">
+    <h2 class="gold">✨ How the AmaWina Giveaway Works</h2>
+    <ol class="steps-list">
+      <li><strong>Join the Required Communities</strong><br>• AmaWina WhatsApp Channel<br>• WinaFinancials WhatsApp Group</li>
+      <li><strong>Register for the Giveaway</strong><br>Enter your name & WhatsApp number.</li>
+      <li><strong>Get Your Personal Referral Link</strong><br>e.g. amawina.com/giveaway?ref=0812345678</li>
+      <li><strong>Invite Your Friends</strong> – share your link.</li>
+      <li><strong>Friends Must Verify Their Entry</strong><br>After registering they send:<br><span class="gold">VERIFY [their number]</span> via WhatsApp (exact text).</li>
+      <li><strong>Verified Referrals Count</strong> – 10 verified = qualify for monthly draw.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 2 & 3: MONTHLY GIVEAWAY + COUNTDOWN -->
+  <div class="card">
+    <h2 class="gold">📆 Monthly Cash Giveaway (N$3000)</h2>
+    <p>10+ verified referrals qualify. Draw on the 10th of every month.</p>
+    <div class="prize-grid">
+      <div class="prize-card"><span class="prize-amount">N$1500</span><br>1st Prize</div>
+      <div class="prize-card"><span class="prize-amount">N$1000</span><br>2nd Prize</div>
+      <div class="prize-card"><span class="prize-amount">N$500</span><br>3rd Prize</div>
+    </div>
+
+    <!-- countdown timer (section 3) -->
+    <h3 class="gold" style="margin-top: 1rem;">⏳ Next Monthly Giveaway Draw</h3>
+    <p id="drawDateText" class="small-note">Draw: 10th of this month</p>
+    <div class="countdown-grid" id="countdownContainer">
+      <div class="countdown-item"><span class="countdown-number" id="days">00</span><br>Days</div>
+      <div class="countdown-item"><span class="countdown-number" id="hours">00</span><br>Hours</div>
+      <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><br>Mins</div>
+      <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><br>Secs</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 & 5: GRAND PRIZE + LEADERBOARD -->
+  <div class="card">
+    <h2 class="gold">🏆 Grand Prize (N$20,000)</h2>
+    <p>When channel reaches 50k followers, top verified referrers win:</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+      <span><span class="gold">1st:</span> N$8000</span>
+      <span><span class="gold">2nd:</span> N$6000</span>
+      <span><span class="gold">3rd:</span> N$4000</span>
+      <span><span class="gold">4th:</span> N$2000</span>
+    </div>
+
+    <h3 class="gold">📊 Leaderboard (top verified)</h3>
+    <div class="leaderboard-row">
+      <span class="leaderboard-rank">1</span>
+      <span class="leaderboard-number">081 234 5678</span> John
+      <span class="leaderboard-invites">124</span>
+    </div>
+    <div class="leaderboard-row">
+      <span class="leaderboard-rank">2</span>
+      <span class="leaderboard-number">085 333 7777</span> Sarah
+      <span class="leaderboard-invites">96</span>
+    </div>
+    <div class="leaderboard-row">
+      <span class="leaderboard-rank">3</span>
+      <span class="leaderboard-number">081 555 1212</span> David
+      <span class="leaderboard-invites">84</span>
+    </div>
+    <div class="leaderboard-row">
+      <span class="leaderboard-rank">4</span>
+      <span class="leaderboard-number">081 900 4433</span> Maria
+      <span class="leaderboard-invites">71</span>
+    </div>
+    <p class="small-note">*Only verified users count. Updated weekly.</p>
+  </div>
+
+  <!-- SECTION 6: JOIN BUTTONS (before form) -->
+  <div class="card" style="text-align: center;">
+    <div class="flex-row">
+      <a href="https://whatsapp.com/channel/0029Vb6gOkfFSAt4J8eU7n1N" target="_blank" class="btn-gold">📢 Join AmaWina Channel</a>
+      <a href="https://chat.whatsapp.com/IpE2qceHiYG9y2l0404Iuh?mode=gi_t" target="_blank" class="btn-outline-gold">👥 Join WinaFinancials Group</a>
+    </div>
+    <p class="small-note" style="margin-top: 1rem;">⚠️ Joining both groups is required to participate.</p>
+  </div>
+
+  <!-- SECTION 7: REGISTRATION FORM -->
+  <div class="card" id="registerCard">
+    <h2 class="gold">📝 Register now</h2>
+    <div id="errorMsg" class="alert-error hidden"></div>
+    <div id="successMsg" class="alert-success hidden"></div>
+
+    <div id="formWrapper">
+      <form id="registerForm">
+        <input type="hidden" name="invitedBy" id="invitedBy" value="">
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" id="fullName" placeholder="e.g. John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp number (Namibia)</label>
+          <input type="tel" id="whatsapp" placeholder="0812345678 / +264812345678" required>
+        </div>
+        <button type="submit" class="btn-gold">✔️ Register & get referral link</button>
+      </form>
+    </div>
+
+    <!-- SECTION 9 & 10: REFERRAL LINK + VERIFICATION -->
+    <div id="referralArea" class="hidden">
+      <hr>
+      <p class="gold" style="font-weight: 600;">🔗 Your Personal Referral Link</p>
+      <div class="ref-box" id="referralLinkDisplay">https://amawina.com/giveaway?ref=...</div>
+      <div class="flex-row" style="margin: 1rem 0;">
+        <button class="btn-outline-gold" id="copyLinkBtn">📋 Copy Link</button>
+        <button class="btn-outline-gold" id="shareWhatsAppBtn">💬 Share on WhatsApp</button>
+      </div>
+
+      <!-- WhatsApp verification button (section 10) -->
+      <div style="background:#26221c; border-radius:2rem; padding:1.3rem; margin-top:1rem;">
+        <h3 class="gold">✅ WhatsApp verification required</h3>
+        <p>Your entry becomes active only after verification. Referrals count only after verification.</p>
+        <button class="btn-gold" id="verifyWhatsAppBtn">📲 Verify Your Entry on WhatsApp</button>
+        <p class="small-note" style="margin-top:0.8rem;">Tap, then send the exact pre-filled message.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 11: SAVE CONTACT (.vcf) -->
+  <div class="card">
+    <h2 class="gold">💾 Stay Updated on the AmaWina Giveaway</h2>
+    <p>Announcements & bonus prizes may be shared on our WhatsApp Status. Save our official number:</p>
+    <p style="font-size: 2rem; font-weight: 700; color: #d4af37;">+264858037092</p>
+    <button class="btn-outline-gold" id="saveContactBtn">📱 Save AmaWina Contact</button>
+    <p class="small-note">Downloads .vcf file – add to phonebook.</p>
+  </div>
+
+  <!-- SECTION 12 & 13: ANTI-CHEAT + DISCLAIMER -->
+  <div class="card" style="background: #0f0d0b;">
+    <h2 class="gold">⛔ Fair play & anti‑cheat</h2>
+    <ul style="margin-left:1.2rem; color:#ddd2c2;">
+      <li>Duplicate WhatsApp numbers rejected</li>
+      <li>Self referrals (using your own link) blocked</li>
+      <li>Only Namibian numbers: +264, 081, 085</li>
+      <li>Only verified users count toward referrals</li>
+    </ul>
+    <hr>
+    <p class="small-note"><span class="gold">Disclaimer:</span> Participants must invite real WhatsApp users. Fake numbers, duplicate entries, or fraud lead to disqualification. AmaWina reserves the right to verify referrals before awarding prizes.</p>
+    <p class="small-note">📞 Owner: +264858037092</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- CONFIG ----------
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxX_DUMMY/exec'; // REPLACE WITH REAL URL
+    const OWNER_NUMBER = '264858037092'; // without '+'
+
+    // ---------- LOCALSTORAGE KEYS ----------
+    const STORAGE_KEY = 'amawina_registered';
+    const USER_NAME = 'amawina_name';
+    const USER_WA = 'amawina_wa';
+    const USER_INVITED = 'amawina_invited';
+
+    // ---------- REFERRAL FROM URL ----------
+    function getRefFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('ref') || '';
+    }
+    document.getElementById('invitedBy').value = getRefFromUrl();
+
+    // ---------- VALIDATE NAMIBIAN NUMBER ----------
+    function isValidNamibian(num) {
+      const cleaned = num.replace(/\s+/g, '');
+      const regex1 = /^081\d{7}$/;      // 081 + 7 digits
+      const regex2 = /^085\d{7}$/;      // 085 + 7 digits
+      const regex3 = /^\+26481\d{7}$/;  // +26481 + 7
+      const regex4 = /^\+26485\d{7}$/;  // +26485 + 7
+      return regex1.test(cleaned) || regex2.test(cleaned) || regex3.test(cleaned) || regex4.test(cleaned);
+    }
+
+    function normalizeNumber(num) {
+      let cleaned = num.replace(/\s+/g, '');
+      if (cleaned.startsWith('081')) return '+264' + cleaned.slice(1);
+      if (cleaned.startsWith('085')) return '+264' + cleaned.slice(1);
+      if (cleaned.startsWith('+26481') && cleaned.length === 13) return cleaned;
+      if (cleaned.startsWith('+26485') && cleaned.length === 13) return cleaned;
+      return cleaned;
+    }
+
+    // ---------- SELF REFERRAL CHECK ----------
+    function isSelfReferral(whatsapp, invitedByRaw) {
+      if (!invitedByRaw) return false;
+      const normWA = normalizeNumber(whatsapp);
+      let refDigits = invitedByRaw.replace(/\D/g, '');
+      let refNorm = '';
+      if (refDigits.startsWith('081') || refDigits.startsWith('085')) {
+        refNorm = '+264' + refDigits.slice(1);
+      } else if (refDigits.startsWith('26481') || refDigits.startsWith('26485')) {
+        refNorm = '+' + refDigits;
+      } else {
+        refNorm = refDigits; // fallback
+      }
+      return normWA === refNorm;
+    }
+
+    // ---------- DEVICE REGISTRATION ----------
+    function setRegistered(user) {
+      localStorage.setItem(STORAGE_KEY, 'true');
+      localStorage.setItem(USER_NAME, user.name);
+      localStorage.setItem(USER_WA, user.whatsapp);
+      localStorage.setItem(USER_INVITED, user.invitedBy || '');
+    }
+
+    function isRegistered() {
+      return localStorage.getItem(STORAGE_KEY) === 'true';
+    }
+
+    function getCurrentUser() {
+      if (!isRegistered()) return null;
+      return {
+        name: localStorage.getItem(USER_NAME),
+        whatsapp: localStorage.getItem(USER_WA),
+        invitedBy: localStorage.getItem(USER_INVITED)
+      };
+    }
+
+    // ---------- UI UPDATE (show referral area) ----------
+    function updateUIRegistered() {
+      const user = getCurrentUser();
+      if (user) {
+        document.getElementById('formWrapper').classList.add('hidden');
+        document.getElementById('referralArea').classList.remove('hidden');
+
+        const digits = user.whatsapp.replace(/\D/g, '');
+        const link = `https://amawina.com/giveaway?ref=${digits}`;
+        document.getElementById('referralLinkDisplay').innerText = link;
+
+        document.getElementById('copyLinkBtn').onclick = () => {
+          navigator.clipboard.writeText(link).then(() => alert('✅ Copied!'));
+        };
+        document.getElementById('shareWhatsAppBtn').onclick = () => {
+          const msg = `Join the AmaWina Giveaway and stand a chance to win cash prizes.%0AUse my referral link to register:%0A${link}`;
+          window.open(`https://wa.me/?text=${msg}`, '_blank');
+        };
+        document.getElementById('verifyWhatsAppBtn').onclick = () => {
+          const numberClean = user.whatsapp.replace(/\D/g, '');
+          window.open(`https://wa.me/${OWNER_NUMBER}?text=VERIFY%20${numberClean}`, '_blank');
+        };
+      } else {
+        document.getElementById('formWrapper').classList.remove('hidden');
+        document.getElementById('referralArea').classList.add('hidden');
+      }
+    }
+
+    // ---------- SEND TO GOOGLE SHEETS (dummy but ready) ----------
+    async function sendToSheets(data) {
+      console.log('Sheets payload:', data);
+      // In production: fetch(APPS_SCRIPT_URL, {method:'POST', body: new URLSearchParams(data)})
+      return new Promise(res => setTimeout(res, 600, true));
+    }
+
+    // ---------- REGISTRATION HANDLER ----------
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorDiv = document.getElementById('errorMsg');
+      const successDiv = document.getElementById('successMsg');
+      errorDiv.classList.add('hidden');
+      successDiv.classList.add('hidden');
+
+      if (isRegistered()) {
+        errorDiv.innerText = 'You already registered from this device.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('fullName').value.trim();
+      const waRaw = document.getElementById('whatsapp').value.trim();
+      const invitedBy = document.getElementById('invitedBy').value.trim();
+
+      if (!name) {
+        errorDiv.innerText = 'Please enter your full name.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+      if (!isValidNamibian(waRaw)) {
+        errorDiv.innerText = 'Invalid Namibian number. Use 081/085 or +26481/26485.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      const normalizedWA = normalizeNumber(waRaw);
+
+      if (isSelfReferral(normalizedWA, invitedBy)) {
+        errorDiv.innerText = 'Self referral is not allowed.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      // payload for sheets (Verified = NO)
+      const payload = {
+        Timestamp: new Date().toISOString(),
+        Name: name,
+        WhatsApp: normalizedWA,
+        InvitedBy: invitedBy || '',
+        Verified: 'NO'
+      };
+
+      const ok = await sendToSheets(payload);
+      if (!ok) {
+        errorDiv.innerText = 'Server error. Please try again.';
+        errorDiv.classList.remove('hidden');
+        return;
+      }
+
+      setRegistered({ name, whatsapp: normalizedWA, invitedBy });
+      successDiv.innerText = '✅ Registration successful! Now verify via WhatsApp.';
+      successDiv.classList.remove('hidden');
+      setTimeout(() => successDiv.classList.add('hidden'), 4000);
+      updateUIRegistered();
+    });
+
+    // ---------- COUNTDOWN (section 3) ----------
+    function getNextDrawDate() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const drawDay = 10;
+      let drawDate = new Date(year, month, drawDay, 23, 59, 59); // end of 10th
+      if (now > drawDate) {
+        // next month
+        drawDate = new Date(year, month + 1, drawDay, 23, 59, 59);
+      }
+      return drawDate;
+    }
+
+    function updateCountdown() {
+      const drawDate = getNextDrawDate();
+      document.getElementById('drawDateText').innerText = `Draw: ${drawDate.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}`;
+
+      const diff = drawDate - new Date();
+      if (diff <= 0) {
+        location.reload(); // should switch to next month
+        return;
+      }
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').innerText = days.toString().padStart(2,'0');
+      document.getElementById('hours').innerText = hours.toString().padStart(2,'0');
+      document.getElementById('minutes').innerText = minutes.toString().padStart(2,'0');
+      document.getElementById('seconds').innerText = seconds.toString().padStart(2,'0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ---------- SAVE VCF (section 11) ----------
+    document.getElementById('saveContactBtn').addEventListener('click', () => {
+      const vcf = `BEGIN:VCARD
+VERSION:3.0
+FN:AmaWina Official
+TEL;TYPE=CELL:+264858037092
+END:VCARD`;
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'amawina-contact.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // ---------- INITIAL CHECK ----------
+    if (isRegistered()) {
+      updateUIRegistered();
+    }
+  })();
+</script>
+<!-- IMPORTANT: Replace APPS_SCRIPT_URL with your real Google Apps Script deployment URL.
+     The "Verified" column must be manually set to YES in Google Sheets after the user sends the VERIFY message. -->
+</body>
+</html>
